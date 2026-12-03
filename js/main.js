@@ -1,12 +1,52 @@
 /* =========================================================
-   SoloLab · Menú lateral (≤1280)
-   Único JS del sitio: abrir/cerrar el panel, aria, foco y scroll.
+   SoloLab · JS del sitio
+   1) Menú activo según la sección visible (aprobado por el cliente).
+   2) Menú lateral (≤1280): abrir/cerrar el panel, aria, foco y scroll.
    La animación es CSS (.is-open → translateX); con
    prefers-reduced-motion la transición dura 0 s.
    ========================================================= */
 (function () {
   'use strict';
 
+  /* ---------- Menú activo según la sección visible ----------
+     Marca en dorado (.on) el enlace de la sección en pantalla,
+     en el menú del header y en el menú lateral. */
+  var enlaces = document.querySelectorAll('.nav a[href^="#"], .menu-movil nav a[href^="#"]');
+  var secciones = [];
+  enlaces.forEach(function (a) {
+    var s = document.querySelector(a.getAttribute('href'));
+    if (s && secciones.indexOf(s) === -1) secciones.push(s);
+  });
+  // Orden del documento (el menú no sigue el mismo orden que la página)
+  secciones.sort(function (a, b) {
+    return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  });
+
+  function marcarActivo() {
+    var header = document.querySelector('.hdr');
+    var limite = (header ? header.offsetHeight : 0) + window.innerHeight / 3;
+    var actual = secciones[0];
+    secciones.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= limite) actual = s;
+    });
+    // Al llegar al final de la página, la última sección
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      actual = secciones[secciones.length - 1];
+    }
+    var id = '#' + actual.id;
+    enlaces.forEach(function (a) {
+      var activo = a.getAttribute('href') === id;
+      a.classList.toggle('on', activo);
+      if (activo) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  window.addEventListener('scroll', marcarActivo, { passive: true });
+  window.addEventListener('resize', marcarActivo);
+  if (secciones.length) marcarActivo();
+
+  /* ---------- Menú lateral ---------- */
   var menu = document.getElementById('menu-movil');
   var abrir = document.querySelector('.js-menu-abrir');
   if (!menu || !abrir) return;
