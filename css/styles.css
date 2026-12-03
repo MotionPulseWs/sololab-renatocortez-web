@@ -25,7 +25,6 @@
   --fondo-header: rgba(15, 15, 18, .88);
   --capa-oscura: rgba(15, 15, 18, .72);
   --brillo-rojo-24: rgba(179, 38, 45, .24);
-  --brillo-rojo-32: rgba(179, 38, 45, .32);
 
   /* Tipografías */
   --fuente-titulos: 'Bebas Neue', sans-serif;
@@ -320,11 +319,15 @@ details[id] { scroll-margin-top: var(--altura-header); }
 }
 .tag-hi span { display: inline-block; transform: skew(8deg); }
 
-.ph-hero {
+.hero-foto {
   justify-self: end;
   width: 100%;
   max-width: 520px;
+  height: auto;
   aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
 }
 
 /* Premios */
@@ -346,10 +349,10 @@ details[id] { scroll-margin-top: var(--altura-header); }
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
-  background: radial-gradient(circle at 50% 60%, var(--brillo-rojo-32), transparent 68%);
+  aspect-ratio: 4 / 5;
+  background: var(--color-fondo);
 }
-/* Fotos con escena completa: llenan el recuadro 4:3 y se encuadra cada producto */
+/* Fotos verticales 4:5 (ya recortadas a esa proporción) */
 .card-img { overflow: hidden; }
 .card-img img {
   position: absolute;
@@ -358,9 +361,6 @@ details[id] { scroll-margin-top: var(--altura-header); }
   height: 100%;
   object-fit: cover;
 }
-.card-img .img-stratocaster { object-position: 50% 62%; }
-.card-img .img-telecaster  { object-position: 50% 60%; }
-.card-img .img-mooer       { object-position: 50% 50%; }
 .card-body {
   display: flex;
   flex-direction: column;
@@ -661,7 +661,7 @@ details[id] { scroll-margin-top: var(--altura-header); }
 
   .hero .box,
   .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .ph-hero { justify-self: start; max-width: 100%; aspect-ratio: 16 / 10; }
+  .hero-foto { justify-self: start; }
 
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
