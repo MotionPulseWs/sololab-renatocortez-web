@@ -1,5 +1,9 @@
-*.txt
-!robots.txt
+# SoloLab · Renato Cortez
 .DS_Store
 Thumbs.db
+.vscode/
+node_modules/
 .env*
+# Evita subir notas o credenciales por error
+*.txt
+!robots.txt

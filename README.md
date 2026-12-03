@@ -1,3 +1,28 @@
 # SoloLab · Renato Cortez
 
-Web estática de SoloLab (HTML, CSS y JavaScript puro).
+Web del gran sorteo de guitarras de SoloLab. Sitio estático en **HTML, CSS y JavaScript puro**: sin frameworks, sin build y sin dependencias.
+
+Diseño y contenido: `SoloLab/entrega-claude-code/GUIA-DISENO.md` (fuente de verdad) y `referencia/`.
+
+## Estructura
+
+```
+index.html
+css/styles.css    variables · base · tipografías globales · layout · componentes · secciones · responsive
+js/main.js        solo el menú lateral (≤1280)
+assets/img/       webp de los premios
+assets/svg/       logo y firma
+assets/og/        og-image.jpg y miniatura-video.jpg
+```
+
+## Ver en local
+
+Abre `index.html` en el navegador, o usa Live Server en VS Code.
+
+## Pendientes de contenido
+
+- Foto de Renato para el hero (hoy: recuadro "Imagen en desarrollo").
+- Enlace del video de presentación (hoy: canal de YouTube).
+- Fotos de los premios en alta resolución (las actuales son de ~217 px).
+- Bases oficiales, autorizaciones, política de privacidad y términos.
+- Dominio final (`og:url`, `canonical`, `og:image` absoluta) y favicon.
