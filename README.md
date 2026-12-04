@@ -13,6 +13,7 @@ js/main.js        menú activo según la sección y menú lateral (≤1280)
 assets/img/       webp 4:5 de Renato y de los premios (varios anchos, con srcset)
 assets/svg/       logo y firma
 assets/og/        og-image.jpg y miniatura-video.jpg
+assets/favicon/   favicon.svg, favicon.ico y apple-touch-icon.png
 ```
 
 ## Íconos
@@ -27,4 +28,4 @@ Abre `index.html` en el navegador, o usa Live Server en VS Code.
 
 - Enlace del video de presentación (hoy: canal de YouTube).
 - Bases oficiales, autorizaciones, política de privacidad y términos.
-- Dominio final (`og:url`, `canonical`, `og:image` absoluta) y favicon.
+- Dominio final (`og:url`, `canonical`, `og:image` absoluta).
