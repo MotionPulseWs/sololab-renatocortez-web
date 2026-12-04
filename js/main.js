@@ -1,7 +1,8 @@
 /* =========================================================
    SoloLab · JS del sitio
    1) Menú activo según la sección visible (aprobado por el cliente).
-   2) Menú lateral (≤1280): abrir/cerrar el panel, aria, foco y scroll.
+   2) Pop-ups legales con <dialog> (aprobado por el cliente).
+   3) Menú lateral (≤1280): abrir/cerrar el panel, aria, foco y scroll.
    La animación es CSS (.is-open → translateX); con
    prefers-reduced-motion la transición dura 0 s.
    ========================================================= */
@@ -45,6 +46,24 @@
   window.addEventListener('scroll', marcarActivo, { passive: true });
   window.addEventListener('resize', marcarActivo);
   if (secciones.length) marcarActivo();
+
+  /* ---------- Pop-ups legales (<dialog> nativo) ----------
+     Abre el <dialog> indicado en data-dialogo. Se cierra con la X
+     (form method="dialog", sin JS), con Escape (nativo) o al tocar
+     fuera del recuadro. */
+  document.querySelectorAll('[data-dialogo]').forEach(function (boton) {
+    var dialogo = document.getElementById(boton.getAttribute('data-dialogo'));
+    if (!dialogo || typeof dialogo.showModal !== 'function') return;
+
+    boton.addEventListener('click', function () {
+      dialogo.showModal();
+      dialogo.querySelector('.dialogo-body').scrollTop = 0;
+    });
+
+    dialogo.addEventListener('click', function (e) {
+      if (e.target === dialogo) dialogo.close(); // clic en el fondo oscuro
+    });
+  });
 
   /* ---------- Menú lateral ---------- */
   var menu = document.getElementById('menu-movil');

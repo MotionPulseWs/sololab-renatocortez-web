@@ -9,7 +9,7 @@ Diseño y contenido: `SoloLab/entrega-claude-code/GUIA-DISENO.md` (fuente de ver
 ```
 index.html
 css/styles.css    variables · base · tipografías globales · layout · componentes · secciones · responsive
-js/main.js        menú activo según la sección y menú lateral (≤1280)
+js/main.js        menú activo, pop-ups legales (<dialog>) y menú lateral (≤1280)
 assets/img/       webp 4:5 de Renato y de los premios (varios anchos, con srcset)
 assets/svg/       logo y firma
 assets/og/        og-image.jpg y miniatura-video.jpg
@@ -27,5 +27,5 @@ Abre `index.html` en el navegador, o usa Live Server en VS Code.
 ## Pendientes de contenido
 
 - Enlace del video de presentación (hoy: canal de YouTube).
-- Bases oficiales, autorizaciones, política de privacidad y términos.
-- Dominio final (`og:url`, `canonical`, `og:image` absoluta).
+- Bases oficiales, autorizaciones y términos y condiciones (irán en un pop-up como la política).
+- Política de privacidad: completar domicilio, correo de atención, banco de datos y plazo de conservación (hoy entre corchetes).
