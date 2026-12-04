@@ -385,29 +385,85 @@ details[id] { scroll-margin-top: var(--altura-header); }
   color: var(--texto-tenue);
 }
 
-/* Banda resumen */
+/* Banda resumen: cifra grande arriba, datos debajo */
 .band {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 32px;
   margin-top: 48px;
-  padding: 32px 48px;
+  padding: 48px;
   border: 1px solid var(--color-principal);
   border-radius: 16px;
   background: var(--superficie);
+  text-align: center;
 }
-.band-total { display: flex; align-items: center; gap: 24px; }
+.band-total { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .band-total svg { width: 64px; height: 64px; flex: none; color: var(--color-principal); }
+.band-cifra { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .band-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  padding-top: 32px;
+  border-top: 1px solid var(--linea);
+}
+.fact { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left; }
+.fact svg { width: 32px; height: 32px; flex: none; color: var(--color-principal); }
+
+/* Precio del ticket (hero y Cómo participar) */
+.ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border: 2px dashed var(--color-principal);
+  border-radius: 12px;
+  background: var(--dorado-hover);
+}
+
+/* Cómo participar */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paso {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-left: 48px;
-  border-left: 1px solid var(--linea);
+  align-items: flex-start;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  background: var(--superficie);
 }
-.fact { display: flex; align-items: center; gap: 16px; }
-.fact svg { width: 32px; height: 32px; flex: none; color: var(--color-principal); }
+.paso-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--color-principal);
+  color: var(--color-fondo);
+}
+.paso-dato { color: var(--color-secundario); font-weight: 700; white-space: nowrap; }
+.qr {
+  width: 160px;
+  height: 160px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--color-secundario);
+}
+.ph-qr { width: 160px; height: 160px; padding: 16px; gap: 8px; }
+.ph-qr svg { width: 40px; height: 40px; }
+.paso .btn { width: 100%; margin-top: auto; }
+.pasos-cierre { margin-top: 32px; text-align: center; }
 
 /* Organizador */
 .org-txt {
@@ -719,13 +775,11 @@ body:has(.dialogo[open]) { overflow: hidden; }
 
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .band { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px; }
-  .band-facts {
-    padding-left: 0;
-    padding-top: 32px;
-    border-left: 0;
-    border-top: 1px solid var(--linea);
-  }
+  .band { padding: 32px; }
+  .band-facts { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .fact { justify-content: flex-start; width: 280px; }
+
+  .pasos { grid-template-columns: minmax(0, 1fr); }
 
   .ftr .box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .ftr-firma { justify-self: center; }
@@ -758,8 +812,11 @@ body:has(.dialogo[open]) { overflow: hidden; }
   .grid4,
   .contact { grid-template-columns: minmax(0, 1fr); }
 
-  .band { padding: 24px 16px; }
-  .band-total { flex-direction: column; gap: 12px; text-align: center; }
+  .band { padding: 32px 16px; }
+  .fact { width: 100%; }
+
+  .ticket { gap: 12px; padding: 8px 16px; }
+  .paso { padding: 24px 16px; }
 
   .thumb { gap: 12px; padding: 16px; }
   .thumb-brand { gap: 16px; }
