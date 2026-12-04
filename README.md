@@ -27,5 +27,5 @@ Abre `index.html` en el navegador, o usa Live Server en VS Code.
 ## Pendientes de contenido
 
 - Enlace del video de presentación (hoy: canal de YouTube).
-- Bases oficiales, autorizaciones y términos y condiciones (irán en un pop-up como la política).
+- Bases oficiales y autorizaciones.
 - Política de privacidad: completar domicilio, correo de atención, banco de datos y plazo de conservación (hoy entre corchetes).

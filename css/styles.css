@@ -682,7 +682,8 @@ body:has(.dialogo[open]) { overflow: hidden; }
 .dialogo-body p,
 .dialogo-body ul { margin: 0; }
 .dialogo-body ul { display: flex; flex-direction: column; gap: 4px; padding-left: 20px; }
-.dialogo-body a { color: var(--color-principal); text-decoration: underline; }
+.dialogo-body a,
+.dialogo-body .link-legal-texto { color: var(--color-principal); text-decoration: underline; }
 
 /* ---------- 7. RESPONSIVE ---------- */
 
