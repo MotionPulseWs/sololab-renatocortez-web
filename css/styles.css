@@ -461,6 +461,17 @@ details[id] { scroll-margin-top: var(--altura-header); }
   background: var(--color-secundario);
 }
 .paso .btn { width: 100%; margin-top: auto; }
+.banco {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+}
+.banco dl { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.banco dd { margin: 0; font-size: 16px; letter-spacing: .04em; }
 .pasos-cierre { margin-top: 32px; text-align: center; }
 
 /* Organizador */
