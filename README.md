@@ -26,7 +26,6 @@ Abre `index.html` en el navegador, o usa Live Server en VS Code.
 
 ## Pendientes de contenido
 
-- QR de pago de Yape / Plin para el paso 1 de "¿Cómo participar?" (hoy: recuadro "en desarrollo").
 - Enlace del video de presentación (hoy: canal de YouTube).
 - Bases oficiales y autorizaciones.
 - Política de privacidad: completar domicilio, correo de atención, banco de datos y plazo de conservación (hoy entre corchetes).

@@ -460,8 +460,6 @@ details[id] { scroll-margin-top: var(--altura-header); }
   border-radius: 12px;
   background: var(--color-secundario);
 }
-.ph-qr { width: 160px; height: 160px; padding: 16px; gap: 8px; }
-.ph-qr svg { width: 40px; height: 40px; }
 .paso .btn { width: 100%; margin-top: auto; }
 .pasos-cierre { margin-top: 32px; text-align: center; }
 
