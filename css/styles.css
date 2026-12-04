@@ -845,6 +845,8 @@ body:has(.dialogo[open]) { overflow: hidden; }
   .banco dl { grid-template-columns: minmax(0, 1fr); }
   .paso-pago { gap: 24px; }
   .banco { padding: 16px; }
+  /* QR a todo el ancho para capturas de pantalla nítidas */
+  .qr { width: 100%; height: auto; aspect-ratio: 1 / 1; padding: 16px; }
 
   .thumb { gap: 12px; padding: 16px; }
   .thumb-brand { gap: 16px; }
