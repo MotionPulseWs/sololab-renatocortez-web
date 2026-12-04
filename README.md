@@ -12,7 +12,7 @@ css/styles.css    variables · base · tipografías globales · layout · compon
 js/main.js        menú activo, pop-ups legales (<dialog>) y menú lateral (≤1280)
 assets/img/       webp 4:5 de Renato y de los premios (varios anchos, con srcset)
 assets/svg/       logo y firma
-assets/og/        og-image.jpg y miniatura-video.jpg
+assets/og/        og-image.jpg (vista previa en redes)
 assets/favicon/   favicon.svg, favicon.ico y apple-touch-icon.png
 ```
 
